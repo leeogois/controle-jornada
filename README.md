@@ -2,8 +2,11 @@
 
 Painel para os líderes acompanharem a jornada do time, cruzando o **ponto** (Power BI) com a **catraca**.
 
-- **Acesso:** o `index.html` é protegido por senha. O conteúdo vai criptografado no arquivo (AES-256-GCM, chave PBKDF2-SHA256 com 600 mil iterações), e só quem tem a senha consegue abrir. Os dados do time não ficam em texto aberto neste repositório.
-- **Senha:** combinada com o Leonardo. Para tirar o acesso de alguém, troca-se a senha na próxima atualização.
+- **Acesso:** login com **matrícula (ID) e senha** individual. Cada perfil tem os seus dados criptografados à parte (AES-256-GCM; a chave de cada usuário vem da senha dele por PBKDF2-SHA256 com 300 mil iterações). Quem não tem a senha de um perfil não consegue abrir os dados dele, mesmo lendo o código da página. Nada do time fica em texto aberto neste repositório.
+  - **Gerente** (Leonardo): vê tudo.
+  - **Coordenadores** veem as suas linhas: Renato 501/505 · Bruno 503/506 · Caique 542/543 · Thais 521.
+  - **Supervisores** e **Carlos Alberto (Rocha)** veem só o próprio time.
+  - Lista de usuários e senhas: só com o Leonardo (não vai para o repositório). Para incluir, tirar ou trocar a senha de alguém, refaz-se o `index.html` com `ferramentas/gerar_acessos.py`.
 - **Atualização:** só quando o Leonardo pedir no chat. O painel não tem botão de atualizar.
 
 ## Fontes
@@ -45,4 +48,5 @@ Cada pessoa aparece só com o **nome** e o **líder**, sem matrícula, turno ou 
 | Data | O que mudou |
 |---|---|
 | 18/12/2026 | Primeira versão |
+| 21/12/2026 | Login por matrícula e senha, com acesso por perfil (gerente, coordenador, supervisor) |
 | 21/12/2026 | Ponto de 13 a 20/12 lido direto no Power BI, sem download. Novas regras de Fraude, Ajustar, Interjornada e Horas excedentes. Nomes só com o líder. Publicado com senha |
